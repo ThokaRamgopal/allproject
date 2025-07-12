@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    const timerId = setTimeout(() => {
+      console.log("You reached timeout");
+    }, 5000);
+
+    let person = {
+      name: "sn",
+      age: 24
+    };
+
+    const { name, age } = person;
+    console.log("Name:", name);
+    console.log("Age:", age);
+
+    setTimeout(() => {
+      console.log("Arrow function timeout triggered after 3 seconds!");
+    }, 3000);
+
+    new Promise((res, rej) => {
+      let success = true;
+      if (success) {
+        res("obj");
+      } else {
+        rej("error");
+      }
+    }).then((message) => {
+      console.log(message);
+    });
+
+    
+    try {
+      
+      let a = exampleFunction(); 
+    } catch (error) {
+      console.log("Caught error:", error);
+    }
+  </script>
+</body>
+</html>

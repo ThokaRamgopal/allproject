@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <style>
+    #feedbackform {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    textarea,
+    input[type="email"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #919191;
+      border-radius: 4px;
+    }
+    button[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>FEEDBACK FORM CREATION</h1>
+  <form id="feedbackform">
+    <label for="feedbacktext">Overall rating:</label><br />
+    <textarea name="feedbacktext" id="feedbacktext" rows="5"></textarea><br />
+
+    <label>Excellent</label>
+    <input type="radio" name="rating" value="5" required><br />
+
+    <label>Good</label>
+    <input type="radio" name="rating" value="4"><br />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required><br />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("feedbackform").addEventListener("submit", function(event) {
+      event.preventDefault(); 
+
+      const feedbacktext = document.getElementById("feedbacktext").value;
+      const rating = document.querySelector('input[name="rating"]:checked')?.value;
+      const email = document.getElementById("email").value;
+
+      console.log("Feedback:", feedbacktext);
+      console.log("Rating:", rating);
+      console.log("Email:", email);
+    });
+  </script>
+
+  <script>
+    let s = "students";
+    let str = `hello all ${s}`;
+    console.log(str);
+
+    let a = {
+      b: "20",
+      c: { d: "35" }
+    };
+    console.log(a, "a");
+    console.log(a.b, "a.b");
+    console.log(a.c?.d, "d");
+    console.log(a.c?.e, "e"); 
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doc</title>
+</head>
+<body>
+    <p id="my_1"></p>
+    <h1 class="c1"></h1>
+    <h2 class="c2"></h2>
+
+    <script>
+       let p = document.getElementById("my_1");
+        p.innerHTML = "Hello, welcome to DOM manipulations";
+    </script> 
+
+    <script>
+        let all_h1 = document.getElementsByClassName("c1");
+        for (let h of all_h1) {
+            h.textContent = "<b>Hello welcome to getElementsByClassName()";
+        }
+
+        let all_h2 = document.getElementsByClassName("c2");
+        for (let x of all_h2) {
+            x.innerHTML = "<b>Hello welcome to getElementsByClassName()";
+        }
+    </script>
+</body>
+</html>

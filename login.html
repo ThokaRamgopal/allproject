@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+    <style>
+        body {
+            background-color: #e6f0ff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .login-box {
+            width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background-color: #eef2f3;
+            border: 2px solid purple;
+            box-shadow: 0 0 20px purple;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px #aaa;
+        }
+
+        .login-box input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .login-btn {
+            background-color: green;
+            color: white;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 10px purple;
+        }
+
+        .login-btn:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <form>
+        <label for="username">UserName</label>
+        <input type="text" id="username" placeholder="ex : Sudheer">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="ex : sudheer@123">
+
+        <center><button class="login-btn">Login</button></center>
+    </form>
+</div>
+
+</body>
+</html>
+
+

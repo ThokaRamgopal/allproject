@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Price Calculator</title>
+</head>
+<body>
+    <label for="Number of Units">Units</label>
+    <input type="text" id="units"><br><br>
+    <label for="price">Price per Unit</label>
+    <input type="text" id="price"><br><br>
+    <button onclick="performCalculation()">Calculate</button>
+    <script>
+        function performCalculation(){
+            let units = Number(document.getElementById("units").value);
+            let price = Number(document.getElementById("price").value);
+            let priceperunit = price; 
+            console.log("units= " + units);
+            console.log("price per one unit = " + priceperunit);
+            return;
+        }
+    </script>
+</body>
+</html>

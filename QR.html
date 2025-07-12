@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biodata QR Code</title>
+</head>
+<body>
+    <h2>Biodata</h2>
+    <p><strong>Name:</strong> THOKA RAMGOPAL</p>
+    <p><strong>College:</strong> MALLAREDDY UNIVERSITY</p>
+    <p><strong>Admissions:</strong> MALLAREDDY UNIVERSITY AND WOMENS</p>
+    <p><strong>Phone:</strong> 9392966472</p>
+
+    <h3>QR Code</h3>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=NAME:THOKA RAMGOPAL,COLLEGE:MALLAREDDY UNIVERSITY,ADMISSIONS:MALLAREDDY UNIVERSITY AND WOMENS,PHONE:9392966472" alt="Biodata QR Code" width="200" height="200">
+</body>
+</html>
+
+  <p id="result"></p>
+
+  <script>
+    function checkNumber() {
+      var num = document.getElementById("numberInput").value;
+      var result = document.getElementById("result");
+
+      if (num % 2 === 0) {
+        result.textContent = num + " is Even";
+      } else {
+        result.textContent = num + " is Odd";
+      }
+    }
+  </script>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Odd or Even Checker & Full Name</title>
+</head>
+<body>
+
+  <h2>Check if Number is Odd or Even</h2>
+  <form onsubmit="mainFunction(); return false;">
+    <input type="number" id="numberInput" placeholder="Enter a number" required>
+    <button type="submit">Check</button>
+  </form>
+
+  <h2>Full Name of Person</h2>
+  <input type="text" id="firstName" placeholder="Enter First Name">
+  <input type="text" id="lastName" placeholder="Enter Last Name">
+  <button onclick="printFullName()">Show Full Name</button>
+
+  <p id="result"></p>
+  <p id="fullNameResult"></p>
+
+  <script>
+
+    function getValue() {
+      var number = document.getElementById("numberInput").value;
+      return number;
+    }
+
+    
+    function checkOddEven(num) {
+      let resultText = "";
+      if (num % 2 === 0) {
+        resultText = num + " is Even";
+      } else {
+        resultText = num + " is Odd";
+      }
+      document.getElementById("result").textContent = resultText;
+    }
+
+   
+    function printFullName() {
+      var first = document.getElementById("firstName").value;
+      var last = document.getElementById("lastName").value;
+      let fullName = first + " " + last;
+      document.getElementById("fullNameResult").textContent = "Full Name: " + fullName;
+    }
+
+    
+    function mainFunction() {
+      var value = getValue();
+      checkOddEven(value);
+    }
+  </script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Border Layout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #3b0040;
+      color: white;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .heading {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #ffccaa;
+    }
+
+    .subheading {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .video-section {
+      border: 4px solid white;
+      border-radius: 10px;
+      padding: 10px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .footer-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-image {
+      width: 100px;
+      margin: 10px;
+    }
+
+    .side-images {
+      position: absolute;
+      top: 20%;
+      right: 0;
+      width: 150px;
+      opacity: 0.2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="heading">HAPPY BIRTHDAY</div>
+    <div class="subheading">RAMANNA</div>
+    <div class="content-wrapper">
+
+    <!-- ✅ Correct Video Section with Border -->
+    <div class="video-section">
+      <video width="100%" controls>
+        <source src="KTRB.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+  </div>
+
+</body>
+</html>

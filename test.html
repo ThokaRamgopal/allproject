@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Countdown App</title>
+</head>
+<body>
+
+<h2>Create New Event</h2>
+<form id="eventForm">
+  <input type="hidden" id="editIndex" value="-1">
+  <input id="title" placeholder="Event Title" required><br><br>
+  <input id="desc" placeholder="Description"><br><br>
+  <input id="datetime" type="datetime-local" required><br><br>
+  <input id="email" type="email" placeholder="Email (optional)"><br><br>
+  <select id="type">
+    <option value="red">Birthday</option>
+    <option value="blue">Meeting</option>
+    <option value="green">Holiday</option>
+    <option value="orange">Custom</option>
+  </select><br><br>
+  <button>Save Event</button>
+</form>
+
+<h3>Upcoming Events</h3>
+<div id="eventList"></div>
+
+<script>
+  let data = JSON.parse(localStorage.getItem("events")) || [];
+
+  const form = document.getElementById("eventForm");
+  const title = document.getElementById("title");
+  const desc = document.getElementById("desc");
+  const datetime = document.getElementById("datetime");
+  const email = document.getElementById("email");
+  const type = document.getElementById("type");
+  const editIndex = document.getElementById("editIndex");
+  const list = document.getElementById("eventList");
+
+  form.onsubmit = (e) => {
+    e.preventDefault();
+
+    const event = {
+      title: title.value,
+      desc: desc.value,
+      datetime: datetime.value,
+      email: email.value,
+      color: type.value,
+      reminderSent: false
+    };
+
+    if (new Date(event.datetime) <= new Date()) {
+      alert("Please select a future date/time.");
+      return;
+    }
+
+    const index = +editIndex.value;
+    if (index === -1) data.push(event);
+    else data[index] = event;
+
+    localStorage.setItem("events", JSON.stringify(data));
+
+    form.reset();
+    editIndex.value = -1;
+
+    showEvents();
+  };
+
+  function showEvents() {
+    list.innerHTML = "";
+
+    data.forEach((ev, idx) => {
+      const div = document.createElement("div");
+      const countdown = document.createElement("div");
+
+      div.style.borderLeft = "5px solid " + ev.color;
+      div.style.background = "#f1f1f1";
+      div.style.margin = "10px 0";
+      div.style.padding = "10px";
+
+      function update() {
+        const now = new Date();
+        const future = new Date(ev.datetime);
+        const diff = future - now;
+        const oneDayMS = 10000;
+
+        if (!ev.reminderSent && ev.email && diff <= oneDayMS && diff > 0) {
+          ev.reminderSent = true;
+          alert(`Reminder: '${ev.title}' is happening tomorrow. Email sent to: ${ev.email}`);
+          console.log(`Reminder: '${ev.title}' is happening tomorrow. Email sent to: ${ev.email}`);
+          localStorage.setItem("events", JSON.stringify(data));
+        }
+
+        if (diff <= 0) {
+          countdown.innerHTML = `🎉 <b>${ev.title}</b> is happening now!`;
+          clearInterval(timer);
+          return;
+        }
+
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        countdown.innerHTML = `⏳ ${d}d ${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      }
+
+      update();
+      const timer = setInterval(update, 1000);
+
+      div.innerHTML = `
+        <b>${ev.title}</b><br>
+        ${ev.desc}<br>
+        ${ev.email ? " " + ev.email + "<br>" : ""}
+        Category: <span style="color:${ev.color}; font-weight:bold">${ev.color}</span><br>
+      `;
+      div.appendChild(countdown);
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = " Delete";
+      delBtn.onclick = () => {
+        if (confirm("Are you sure you want to delete this event?")) {
+          clearInterval(timer);
+          data.splice(idx, 1);
+          localStorage.setItem("events", JSON.stringify(data));
+          showEvents();
+        }
+      };
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.onclick = () => {
+        title.value = ev.title;
+        desc.value = ev.desc;
+        datetime.value = ev.datetime;
+        email.value = ev.email;
+        type.value = ev.color;
+        editIndex.value = idx;
+        window.scrollTo(0, 0);
+      };
+
+      div.appendChild(document.createElement("br"));
+      div.appendChild(delBtn);
+      div.appendChild(editBtn);
+      list.appendChild(div);
+    });
+  }
+
+  showEvents();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>doc</title>
+</head>
+<body>
+    <input type="text" id="num1" placeholder="ENTER FIRST NUMBER:">
+    <input type="text" id="num2" placeholder="ENTER SECOND NUMBER:">
+    <button onclick="add()">Add</button>
+    <p id="result"></p>
+
+    <script>
+        function add() {
+            let x = Number(document.getElementById("num1").value);
+            let y = Number(document.getElementById("num2").value);
+            let z = x + y;
+            document.getElementById("result").innerHTML = z;
+        }
+    </script>
+    <body>
+    <p>current conversion rates</p>
+    <table>
+        <tr>
+            <td>1 feet = 30 centimeters</td>
+        </tr>
+        <tr>
+            <td>cost of 1 liter petrol =110.07 int</td>
+        </tr>
+        <tr><td>1 usd = 89.09</td></tr>
+    </table>
+</body>
+
+</html>
